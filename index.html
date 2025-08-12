@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Áreas de Atuação - Engenharias e Arquitetura</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            color: #c0c0c0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 1200px;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #c0c0c0, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .course-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .course-card:hover::before {
+            left: 100%;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .course-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .course-description {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            margin: 2% auto;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            padding: 30px 40px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            z-index: 10;
+        }
+
+        .modal-title {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #c0c0c0, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 300;
+        }
+
+        .close {
+            position: absolute;
+            right: 30px;
+            top: 30px;
+            color: #c0c0c0;
+            font-size: 2rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px 40px 40px;
+        }
+
+        .areas-grid {
+            display: grid;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .area-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .area-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateX(10px);
+        }
+
+        .area-title {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #ffffff;
+            font-weight: 400;
+        }
+
+        .area-description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.85;
+        }
+
+        .future-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .future-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+            font-weight: 400;
+        }
+
+        .future-content {
+            font-size: 1rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        /* Scrollbar customization */
+        .modal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+            
+            .modal-header, .modal-body {
+                padding: 20px;
+            }
+            
+            .modal-title {
+                font-size: 1.8rem;
+            }
+            
+            .close {
+                right: 20px;
+                top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Áreas de Atuação</h1>
+        <p class="subtitle">Explore as possibilidades profissionais em cada área</p>
+        
+        <div class="courses-grid">
+            <div class="course-card" onclick="openModal('civil')">
+                <span class="course-icon">🏗️</span>
+                <h2 class="course-title">Engenharia Civil</h2>
+                <p class="course-description">Construção, infraestrutura e desenvolvimento urbano</p>
+            </div>
+            
+            <div class="course-card" onclick="openModal('producao')">
+                <span class="course-icon">⚙️</span>
+                <h2 class="course-title">Engenharia de Produção</h2>
+                <p class="course-description">Otimização de processos e sistemas produtivos</p>
+            </div>
+            
+            <div class="course-card" onclick="openModal('arquitetura')">
+                <span class="course-icon">🏛️</span>
+                <h2 class="course-title">Arquitetura e Urbanismo</h2>
+                <p class="course-description">Design de espaços e planejamento urbano</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Engenharia Civil -->
+    <div id="civilModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Engenharia Civil</h2>
+                <span class="close" onclick="closeModal('civil')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="areas-grid">
+                    <div class="area-item">
+                        <h3 class="area-title">🏗️ Construção Civil</h3>
+                        <p class="area-description">Planejamento, gerenciamento e execução de obras residenciais, comerciais e industriais. É uma das áreas mais tradicionais e com maior demanda no mercado.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🛣️ Infraestrutura e Transportes</h3>
+                        <p class="area-description">Desenvolvimento de estradas, pontes, viadutos, ferrovias, portos e aeroportos, visando melhorar a mobilidade e a logística urbana.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">💧 Saneamento e Meio Ambiente</h3>
+                        <p class="area-description">Sistemas de abastecimento de água, redes de esgoto, drenagem urbana e gestão de resíduos sólidos, promovendo a saúde pública e sustentabilidade.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🏔️ Geotecnia</h3>
+                        <p class="area-description">Estudo das propriedades do solo e rochas para projetar fundações, contenções, túneis e taludes, garantindo a estabilidade das construções.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🏢 Engenharia Estrutural</h3>
+                        <p class="area-description">Projeto e análise de estruturas de concreto, metálicas e de madeira, assegurando resistência e segurança das edificações.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🌊 Hidráulica e Recursos Hídricos</h3>
+                        <p class="area-description">Projetos relacionados ao controle e aproveitamento da água, como barragens, sistemas de irrigação e obras portuárias.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🚇 Engenharia de Transportes</h3>
+                        <p class="area-description">Planejamento e otimização de sistemas de transporte, buscando soluções para melhorar o fluxo de tráfego e segurança viária.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🌱 Engenharia Ambiental</h3>
+                        <p class="area-description">Proteção do meio ambiente e promoção da sustentabilidade, desenvolvendo soluções para tratamento de água, esgoto e controle de poluição.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">📊 Gerenciamento de Projetos</h3>
+                        <p class="area-description">Administração de recursos, tempo e equipe para garantir que o planejamento e cronograma das obras sejam atendidos eficazmente.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🔧 Manutenção Predial</h3>
+                        <p class="area-description">Serviços de manutenção das edificações para prolongar a vida útil, evitar problemas e definir responsabilidades profissionais.</p>
+                    </div>
+                </div>
+                
+                <div class="future-section">
+                    <h3 class="future-title">🚀 Perspectivas Futuras</h3>
+                    <div class="future-content">
+                        <p>A Engenharia Civil está passando por uma transformação digital significativa. As principais tendências incluem:</p>
+                        <br>
+                        <p><strong>• BIM (Building Information Modeling):</strong> Modelagem 3D inteligente que revoluciona o planejamento e execução de obras.</p>
+                        <p><strong>• Construção Sustentável:</strong> Foco crescente em materiais ecológicos e eficiência energética.</p>
+                        <p><strong>• Cidades Inteligentes:</strong> Integração de tecnologia IoT na infraestrutura urbana.</p>
+                        <p><strong>• Automação:</strong> Uso de drones, robótica e inteligência artificial na construção.</p>
+                        <p><strong>• Infraestrutura Verde:</strong> Soluções baseadas na natureza para desafios urbanos.</p>
+                        <br>
+                        <p>O futuro da profissão exigirá profissionais adaptáveis, com conhecimento em tecnologias emergentes e forte consciência ambiental.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Engenharia de Produção -->
+    <div id="producaoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Engenharia de Produção</h2>
+                <span class="close" onclick="closeModal('producao')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="areas-grid">
+                    <div class="area-item">
+                        <h3 class="area-title">⚙️ Operações e Processos</h3>
+                        <p class="area-description">Projeto, operação e melhoria de sistemas que produzem bens e serviços, incluindo gestão da produção, manutenção e processos produtivos.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">📦 Logística</h3>
+                        <p class="area-description">Gerenciamento eficiente do transporte, movimentação, armazenamento e distribuição de produtos, incluindo gestão da cadeia de suprimentos.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🔍 Pesquisa Operacional</h3>
+                        <p class="area-description">Aplicação de métodos analíticos avançados para auxiliar na tomada de decisões complexas, incluindo otimização e simulação.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">✅ Engenharia da Qualidade</h3>
+                        <p class="area-description">Planejamento, controle e garantia da qualidade em processos e produtos, incluindo certificação e confiabilidade.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">💡 Engenharia do Produto</h3>
+                        <p class="area-description">Desenvolvimento e aprimoramento de produtos, desde a concepção até o lançamento no mercado, incluindo gestão do desenvolvimento.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🏢 Engenharia Organizacional</h3>
+                        <p class="area-description">Gestão estratégica e organizacional das empresas, incluindo planejamento, inovação, gestão de projetos e do conhecimento.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">💰 Engenharia Econômica</h3>
+                        <p class="area-description">Análise econômica e financeira de projetos e processos produtivos, incluindo gestão de custos, investimentos e riscos.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">👷 Engenharia do Trabalho</h3>
+                        <p class="area-description">Estudo da interação entre trabalhador e ambiente, visando ergonomia, segurança e organização do trabalho.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🌍 Engenharia da Sustentabilidade</h3>
+                        <p class="area-description">Práticas sustentáveis nos processos produtivos, considerando aspectos ambientais, sociais e de responsabilidade corporativa.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">📚 Educação em Engenharia</h3>
+                        <p class="area-description">Estudo e aprimoramento do ensino e da prática profissional, incluindo pesquisa e desenvolvimento da área.</p>
+                    </div>
+                </div>
+                
+                <div class="future-section">
+                    <h3 class="future-title">🚀 Perspectivas Futuras</h3>
+                    <div class="future-content">
+                        <p>A Engenharia de Produção está na vanguarda da transformação industrial. As principais tendências incluem:</p>
+                        <br>
+                        <p><strong>• Indústria 4.0:</strong> Integração de IoT, Big Data e inteligência artificial nos processos produtivos.</p>
+                        <p><strong>• Manufatura Aditiva:</strong> Impressão 3D revolucionando a produção personalizada.</p>
+                        <p><strong>• Lean Digital:</strong> Combinação de metodologias lean com tecnologias digitais.</p>
+                        <p><strong>• Sustentabilidade Operacional:</strong> Economia circular e produção verde.</p>
+                        <p><strong>• Analytics Avançado:</strong> Uso de machine learning para otimização de processos.</p>
+                        <p><strong>• Robótica Colaborativa:</strong> Integração homem-máquina na produção.</p>
+                        <br>
+                        <p>O futuro exigirá profissionais com visão sistêmica, capacidade analítica e domínio de tecnologias emergentes para liderar a transformação digital da indústria.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Arquitetura e Urbanismo -->
+    <div id="arquiteturaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Arquitetura e Urbanismo</h2>
+                <span class="close" onclick="closeModal('arquitetura')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="areas-grid">
+                    <div class="area-item">
+                        <h3 class="area-title">🏠 Arquitetura de Interiores</h3>
+                        <p class="area-description">Planejamento e design de espaços internos, considerando funcionalidade, estética, ergonomia, iluminação e ventilação para criar ambientes harmoniosos.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🏙️ Planejamento Urbano</h3>
+                        <p class="area-description">Desenvolvimento e organização de espaços urbanos, abordando uso do solo, infraestrutura, mobilidade e sustentabilidade para melhorar a qualidade de vida.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🌳 Paisagismo</h3>
+                        <p class="area-description">Design de áreas externas como jardins, parques e praças, integrando elementos naturais e construídos de forma sustentável e esteticamente agradável.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🏛️ Restauração de Edifícios</h3>
+                        <p class="area-description">Preservação e recuperação de construções históricas, mantendo integridade arquitetônica e cultural, adaptando-as às necessidades contemporâneas.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🌱 Arquitetura Sustentável</h3>
+                        <p class="area-description">Práticas ecológicas utilizando materiais sustentáveis e soluções que minimizam o impacto ambiental das construções.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🎭 Arquitetura Cenográfica</h3>
+                        <p class="area-description">Criação de ambientes temporários para eventos, teatro, cinema e exposições, onde o espaço físico desempenha papel narrativo.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🔨 Gerenciamento de Obras</h3>
+                        <p class="area-description">Planejamento, coordenação e supervisão de todas as etapas de construção, garantindo cumprimento de prazos e orçamentos.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🏥 Arquitetura Hospitalar</h3>
+                        <p class="area-description">Design de instalações de saúde, focando funcionalidade, higiene e conforto para pacientes e profissionais, seguindo normas sanitárias.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🏢 Arquitetura Comercial</h3>
+                        <p class="area-description">Projeto de espaços empresariais como escritórios, lojas e centros comerciais, considerando funcionalidade e produtividade.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🏭 Arquitetura Industrial</h3>
+                        <p class="area-description">Design de instalações industriais, otimizando processos produtivos e garantindo segurança, eficiência e sustentabilidade.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🎨 Comunicação Visual</h3>
+                        <p class="area-description">Design gráfico e representação visual de projetos arquitetônicos, utilizando ferramentas como CAD e modelagem 3D.</p>
+                    </div>
+                    
+                    <div class="area-item">
+                        <h3 class="area-title">🌿 Arquitetura Paisagista</h3>
+                        <p class="area-description">Criação de micro e macro paisagens, considerando critérios estéticos e sustentáveis para espaços urbanos e naturais.</p>
+                    </div>
+                </div>
+                
+                <div class="future-section">
+                    <h3 class="future-title">🚀 Perspectivas Futuras</h3>
+                    <div class="future-content">
+                        <p>A Arquitetura e Urbanismo está evoluindo rapidamente com novas tecnologias e demandas sociais. As principais tendências incluem:</p>
+                        <br>
+                        <p><strong>• Arquitetura Bioclimática:</strong> Projetos que se adaptam ao clima local para maior eficiência energética.</p>
+                        <p><strong>• Cidades Inteligentes:</strong> Integração de tecnologia IoT no planejamento urbano.</p>
+                        <p><strong>• Realidade Virtual/Aumentada:</strong> Visualização imersiva de projetos antes da construção.</p>
+                        <p><strong>• Design Universal:</strong> Espaços acessíveis para todas as idades e necessidades.</p>
+                        <p><strong>• Retrofit Urbano:</strong> Requalificação de áreas degradadas com foco sustentável.</p>
+                        <p><strong>• Materiais Inovadores:</strong> Uso de biomateriais e tecnologias construtivas avançadas.</p>
+                        <br>
+                        <p>O futuro da profissão demandará arquitetos com visão holística, conhecimento tecnológico e forte consciência socioambiental para criar espaços que respondam aos desafios contemporâneos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(course) {
+            const modal = document.getElementById(course + 'Modal');
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(course) {
+            const modal = document.getElementById(course + 'Modal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modals = ['civilModal', 'producaoModal', 'arquiteturaModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = ['civilModal', 'producaoModal', 'arquiteturaModal'];
+                modals.forEach(modalId => {
+                    const modal = document.getElementById(modalId);
+                    if (modal.style.display === 'block') {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
